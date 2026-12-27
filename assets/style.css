@@ -484,3 +484,12 @@ html.web-upload-only .tool.drag-over{outline:3px dashed var(--pink);outline-offs
 .brand-bar-links a.insta{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
 .brand-bar-links a.yt{background:linear-gradient(45deg,#ff0033,#c4001d)}
 .brand-bar-links a:hover{filter:brightness(1.12)}
+
+/* v1.9 Download App (website par; app ni andar santayelu) */
+.brand-bar-links a.download-app-btn,.download-app-btn{display:inline-flex;align-items:center;gap:8px;
+  padding:11px 18px;border-radius:999px;font-weight:850;color:#fff;text-decoration:none;
+  background:linear-gradient(45deg,#00c853,#009688);box-shadow:var(--glow)}
+.download-app-btn.big{font-size:1.05rem;padding:14px 26px}
+.hero-download{margin:16px 0 4px}
+.download-app-btn:hover{filter:brightness(1.12)}
+html.in-app .download-app-btn{display:none!important}

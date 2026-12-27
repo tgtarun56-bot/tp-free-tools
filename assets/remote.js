@@ -92,6 +92,7 @@
     var promo = isPlainObject(raw.promo) ? raw.promo : {};
     var ads = isPlainObject(raw.ads) ? raw.ads : {};
     var slots = isPlainObject(ads.slots) ? ads.slots : {};
+    var admob = isPlainObject(ads.admob) ? ads.admob : {};
     var tools = isPlainObject(raw.tools) ? raw.tools : {};
     var reminder = isPlainObject(raw.dailyReminder) ? raw.dailyReminder : {};
     var links = isPlainObject(raw.links) ? raw.links : {};
@@ -187,7 +188,25 @@
           middle: str(slots.middle, 40), bottom: str(slots.bottom, 40)
         },
         sponsorTop: sanitizeSponsor(ads.sponsorTop || ads.sponsor, pageOpts),
-        sponsorBottom: sanitizeSponsor(ads.sponsorBottom, pageOpts)
+        sponsorBottom: sanitizeSponsor(ads.sponsorBottom, pageOpts),
+        // v1.9 third-party ads: AdMob (app) IDs remote thi plug thay.
+        // Fakt Google format na ID j svikaray, biju badhu feki devay.
+        admob: {
+          enabled: bool(admob.enabled),
+          testMode: admob.testMode !== false,
+          appId: /^ca-app-pub-\d+~\d+$/.test(str(admob.appId, 60))
+            ? str(admob.appId, 60) : "",
+          bannerUnitId: /^ca-app-pub-\d+\/\d+$/.test(str(admob.bannerUnitId, 60))
+            ? str(admob.bannerUnitId, 60) : "",
+          interstitialUnitId: /^ca-app-pub-\d+\/\d+$/.test(str(admob.interstitialUnitId, 60))
+            ? str(admob.interstitialUnitId, 60) : "",
+          rewardedUnitId: /^ca-app-pub-\d+\/\d+$/.test(str(admob.rewardedUnitId, 60))
+            ? str(admob.rewardedUnitId, 60) : "",
+          interstitialMinIntervalSec: Math.min(3600, Math.max(60,
+            Math.floor(num(admob.interstitialMinIntervalSec, 180)))),
+          interstitialMaxPerDay: Math.min(20, Math.max(0,
+            Math.floor(num(admob.interstitialMaxPerDay, 5))))
+        }
       },
       tools: {
         hidden: slugList(tools.hidden, 100),
@@ -480,6 +499,11 @@
     var bottomShown = sponsorInto(
       document.querySelector('[data-ad-position="bottom"]'),
       cfg.ads.sponsorBottom);
+    try {
+      if (global.AndroidBridge && global.AndroidBridge.setAdConfig) {
+        global.AndroidBridge.setAdConfig(JSON.stringify(cfg.ads.admob || {}));
+      }
+    } catch (e) { /* ignore */ }
     if (inApp()) {
       document.querySelectorAll(".ad-slot").forEach(function (slot) {
         if (!slot.hasAttribute("data-remote-sponsor")) {

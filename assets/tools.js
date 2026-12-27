@@ -167,6 +167,15 @@
   function show(id) { var el = $(id); if (el) el.classList.add("show"); }
   function hide(id) { var el = $(id); if (el) el.classList.remove("show"); }
 
+  function notifySaveComplete() {
+    // v1.9: app ma save puri thay pachhi j interstitial no moko
+    // (frequency cap native AdManager ma). Web par kai nahi.
+    try {
+      if (global.AndroidBridge && global.AndroidBridge.onSaveComplete) {
+        global.AndroidBridge.onSaveComplete();
+      }
+    } catch (e) { /* ignore */ }
+  }
   function downloadBlob(blob, filename) {
     if (global.AndroidBridge && global.AndroidBridge.saveBase64) {
       var reader = new FileReader();
@@ -236,7 +245,16 @@
         a.appendChild(img); top.appendChild(a);
       }
     }
-    if (!config || !config.enabled || !config.publisherId) return; // keep placeholders
+    if (!config || !config.enabled || !config.publisherId) {
+      // v1.9: publisher ID na hoy tya sudhi ad slot santayela —
+      // khali jagya tools/download button ne dhake nahi.
+      slots.forEach(function (slot) {
+        if (!slot.hasAttribute("data-remote-sponsor")) {
+          slot.style.display = "none";
+        }
+      });
+      return;
+    }
     var scriptLoaded = false;
     slots.forEach(function (slot) {
       if (slot.hasAttribute("data-remote-sponsor")) return;

@@ -18,8 +18,8 @@ window.TP_ADS = {
   slots: {
     topBanner: "",           // <-- ad unit ID: top banner below header
     top: "",                 // <-- ad unit ID: below the page title
-    middle: "",              // <-- ad unit ID: between tool and article
-    bottom: ""               // <-- ad unit ID: above the footer
+    middle: "",              // <-- ad unit ID: in-content, between tool and article
+    bottom: ""               // <-- ad unit ID: footer slot, above brand bar
   },
   // Direct sponsor banner (Tarun's own sold ad) for the TOP slot, usable
   // before Google approval. Disabled by default. To use later: set
