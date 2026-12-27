@@ -2,7 +2,7 @@ name: Publish website
 on:
   workflow_dispatch:
   push:
-    paths: ['site.zip']
+    paths: ['site.zip.part02']
 permissions:
   contents: write
 jobs:
@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip site to root
+      - name: Join parts and unzip site to root
         run: |
+          cat site.zip.part* > site.zip
           unzip -o site.zip -d site_tmp
-          # zip may contain a top folder; flatten if single dir
           if [ $(find site_tmp -mindepth 1 -maxdepth 1 | wc -l) -eq 1 ] && [ -d site_tmp/* ]; then cp -r site_tmp/*/. .; else cp -r site_tmp/. .; fi
-          rm -rf site_tmp site.zip
+          rm -rf site_tmp site.zip site.zip.part*
           ls | head -20
       - name: Commit
         run: |
