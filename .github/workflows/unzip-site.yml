@@ -1,0 +1,26 @@
+name: Publish website
+on:
+  workflow_dispatch:
+  push:
+    paths: ['site.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site to root
+        run: |
+          unzip -o site.zip -d site_tmp
+          # zip may contain a top folder; flatten if single dir
+          if [ $(find site_tmp -mindepth 1 -maxdepth 1 | wc -l) -eq 1 ] && [ -d site_tmp/* ]; then cp -r site_tmp/*/. .; else cp -r site_tmp/. .; fi
+          rm -rf site_tmp site.zip
+          ls | head -20
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Publish full TP Free Tools website" || echo "no changes"
+          git push
