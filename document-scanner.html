@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Scanner — Scan to PDF Free Online | TP Free Tools</title>
+<meta name="description" content="Free document scanner: capture or upload pages, crop, rotate, enhance with Color, Grayscale or Black & White modes, and save a clean PDF or JPG. Works on your device, nothing is uploaded.">
+<link rel="canonical" href="https://example.com/document-scanner.html">
+<meta name="theme-color" content="#0b0e1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TP Free Tools">
+<meta property="og:title" content="Document Scanner — Scan to PDF Free Online | TP Free Tools">
+<meta property="og:description" content="Free document scanner: capture or upload pages, crop, rotate, enhance with Color, Grayscale or Black & White modes, and save a clean PDF or JPG. Works on your device, nothing is uploaded.">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script>if(window.AndroidBridge||location.hostname==="appassets.androidplatform.net")document.documentElement.classList.add("in-app");</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="index.html"><span class="mark">TP</span>
+        <span>TP Free Tools<small>Free online tools that work on your device</small></span></a>
+      <nav class="main" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#pdf-tools">PDF Tools</a>
+        <a href="index.html#image-tools">Image Tools</a>
+        <a href="index.html#print-tools">Print Tools</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+  <div class="wrap"><div class="ad-slot ad-banner" data-ad-position="topBanner" aria-label="Advertisement">
+    <div><small>Advertisement</small>Top banner ad space — ads are off in this test build</div>
+  </div></div>
+
+<main>
+  <div class="wrap">
+
+    <p class="crumbs"><a href="index.html">Home</a> &rsaquo;
+      <a href="index.html#pdf-tools">PDF Tools</a>
+      &rsaquo; Document Scanner</p>
+    <h1 class="page">Document Scanner</h1>
+    <p class="lead">Scan documents with your camera, crop and enhance pages, save as PDF or JPG.</p>
+
+    <div class="tool" id="scan-launch">
+      <h2>Document Scanner</h2>
+      <p class="note">Tap Scan and the camera opens straight away. AUTO finds the
+      page corners, you can drag the 4 dots yourself, then Continue for a clean
+      colour-graded scan.</p>
+      <button class="btn" id="scan-reopen" type="button">Scan now</button>
+      <p class="note" id="scan-launch-note"></p>
+    </div>
+
+    <!-- v1.3 camera-first scanner: full-screen camera -> crop -> viewer.
+         No form page, no native file inputs, no bottom nav / ad on the
+         camera screen. Detail/FAQ stays below on the page. -->
+    <div id="scan-app" class="scan-app" hidden>
+      <section id="scan-screen-camera" class="scan-screen scan-camera-screen" aria-label="Scanner camera">
+        <video id="scan-video" playsinline muted autoplay></video>
+        <div class="camera-grid" id="scan-grid" style="display:none"></div>
+        <div class="camera-frame" id="scan-frame" style="display:none"></div>
+        <div class="scan-topbar">
+          <button type="button" id="scan-cam-back" class="scan-iconbtn" aria-label="Back">&#8592;</button>
+          <span class="scan-topbar-spacer"></span>
+          <button type="button" id="scan-flash" class="scan-iconbtn" style="display:none" aria-label="Flash">&#9889;</button>
+          <button type="button" id="scan-grid-btn" class="scan-iconbtn" aria-label="Grid">&#9783;</button>
+          <button type="button" id="scan-switch" class="scan-iconbtn" aria-label="Switch camera">&#8646;</button>
+        </div>
+        <p class="scan-cam-hint" id="scan-camera-note">Point the camera at the document.</p>
+        <div class="scan-cam-fallback" id="scan-cam-fallback" style="display:none">
+          <h3>Camera is not available</h3>
+          <p id="scan-cam-fallback-text">Allow camera access, or pick a photo instead.</p>
+          <button class="btn" id="scan-fallback-gallery" type="button">Gallery</button>
+          <button class="btn alt" id="scan-fallback-files" type="button">Files</button>
+          <button class="btn alt" id="scan-fallback-camera-app" type="button">Camera app</button>
+          <button class="btn alt" id="scan-fallback-retry" type="button">Try camera again</button>
+        </div>
+        <div class="scan-cam-bottom">
+          <div class="scan-auto-row">
+            <label class="auto-toggle scan-auto-pill"><input type="checkbox" id="scan-auto" checked> AUTO</label>
+            <span class="scan-pagecount" id="scan-pagecount"></span>
+          </div>
+          <div class="scan-modes-tabs" id="scan-capture-modes" role="tablist" aria-label="Scan mode">
+            <button type="button" data-capture-mode="photo">Photo</button>
+            <button type="button" data-capture-mode="idcard">ID Card</button>
+            <button type="button" data-capture-mode="document" class="active">Document</button>
+            <button type="button" data-capture-mode="book">Book</button>
+            <button type="button" data-capture-mode="signature">Signature</button>
+          </div>
+          <div class="scan-capture-row">
+            <button type="button" id="scan-gallery-btn" class="scan-sidebtn">
+              <span class="scan-sideicon" aria-hidden="true">&#128444;</span>Gallery</button>
+            <button type="button" id="scan-capture" class="scan-capture-circle" aria-label="Take photo"></button>
+            <button type="button" id="scan-files-btn" class="scan-sidebtn">
+              <span class="scan-sideicon" aria-hidden="true">&#128193;</span>Files</button>
+          </div>
+        </div>
+        <input type="file" id="scan-files" accept="image/*" multiple hidden>
+        <input type="file" id="scan-file-manager" accept="image/*" multiple hidden>
+        <input type="file" id="scan-camera" accept="image/*" capture="environment" hidden>
+      </section>
+
+      <section id="scan-screen-crop" class="scan-screen scan-crop-screen" aria-label="Crop scan" hidden>
+        <div class="scan-topbar scan-topbar-solid">
+          <button type="button" id="scan-crop-back" class="scan-iconbtn" aria-label="Back">&#8592;</button>
+          <strong id="scan-page-label">Crop page</strong>
+          <span class="scan-topbar-spacer"></span>
+          <div class="scan-segmented" id="scan-select-modes">
+            <button type="button" id="scan-ai-select" class="active">AI Select</button>
+            <button type="button" id="scan-manual-select">Manual Select</button>
+          </div>
+        </div>
+        <div class="corner-wrap scan-corner-full" id="scan-corner-wrap">
+          <canvas id="scan-corner-canvas"></canvas>
+        </div>
+        <div class="scan-crop-panel">
+          <p class="scan-drag-hint">Drag the points to adjust the borders.</p>
+          <p class="note" id="scan-note"></p>
+          <div class="scan-filter-row">
+            <canvas class="scan-result-thumb" id="scan-preview" aria-label="Result preview"></canvas>
+            <div class="scan-filter-controls">
+              <label for="scan-filter-select">Current filter</label>
+              <select id="scan-filter-select">
+                <option value="vivid" selected>Vivid Light</option>
+                <option value="color">Color Enhance</option>
+                <option value="original">Original</option>
+                <option value="lighten">Lighten</option>
+                <option value="dark">Dark</option>
+                <option value="gray">Grayscale</option>
+                <option value="bw">Black &amp; White</option>
+              </select>
+              <div class="modebtns scan-filter-chips" id="scan-modes">
+                <button type="button" data-mode="vivid" class="active">Vivid Light</button>
+                <button type="button" data-mode="color">Color Enhance</button>
+                <button type="button" data-mode="original">Original</button>
+                <button type="button" data-mode="lighten">Lighten</button>
+                <button type="button" data-mode="dark">Dark</button>
+                <button type="button" data-mode="gray">Grayscale</button>
+                <button type="button" data-mode="bw">Black &amp; White</button>
+              </div>
+            </div>
+          </div>
+          <div class="scan-crop-actions">
+            <button type="button" id="scan-rotate-page">Rotate</button>
+            <button type="button" id="scan-crop-free">Crop free</button>
+            <button type="button" id="scan-docname-btn">Doc Name</button>
+            <button type="button" id="scan-reset-corners">Reset dots</button>
+            <button type="button" id="scan-signature-png" style="display:none">Signature PNG</button>
+          </div>
+          <div id="scan-docname-row" style="display:none">
+            <label for="scan-doc-name">Doc name (file name)</label>
+            <input type="text" id="scan-doc-name" value="scanned-document">
+          </div>
+          <details class="scan-adjust">
+            <summary>Adjust colour &amp; edges</summary>
+            <div class="row">
+              <div><label for="scan-brightness">Brightness</label>
+              <input type="range" id="scan-brightness" min="-60" max="60" value="0"></div>
+              <div><label for="scan-contrast">Contrast</label>
+              <input type="range" id="scan-contrast" min="-60" max="60" value="0"></div>
+              <div><label for="scan-saturation">Saturation</label>
+              <input type="range" id="scan-saturation" min="-80" max="80" value="0"></div>
+              <div><label for="scan-sharpness">Sharpness / noise</label>
+              <input type="range" id="scan-sharpness" min="-50" max="100" value="0"></div>
+            </div>
+            <div class="row">
+              <div><label for="scan-crop-l">Crop left</label>
+              <input type="range" id="scan-crop-l" min="0" max="45" value="0"></div>
+              <div><label for="scan-crop-r">Crop right</label>
+              <input type="range" id="scan-crop-r" min="0" max="45" value="0"></div>
+              <div><label for="scan-crop-t">Crop top</label>
+              <input type="range" id="scan-crop-t" min="0" max="45" value="0"></div>
+              <div><label for="scan-crop-b">Crop bottom</label>
+              <input type="range" id="scan-crop-b" min="0" max="45" value="0"></div>
+            </div>
+            <button class="btn alt small" id="scan-apply-all" type="button">Apply to all pages</button>
+          </details>
+          <div class="scan-crop-footer">
+            <button type="button" id="scan-retake" class="scan-retake-btn">RETAKE</button>
+            <button type="button" id="scan-continue" class="scan-continue-btn">CONTINUE</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="scan-screen-viewer" class="scan-screen scan-viewer-screen" aria-label="Scanned document" hidden>
+        <div class="scan-topbar scan-topbar-solid">
+          <button type="button" id="scan-viewer-back" class="scan-iconbtn" aria-label="Back">&#8592;</button>
+          <strong id="scan-viewer-title">Scanned document</strong>
+          <span class="scan-topbar-spacer"></span>
+          <button type="button" id="scan-add-page" class="scan-addpage-btn">+ Add Page</button>
+          <button type="button" id="scan-new-id" class="scan-addpage-btn" style="display:none">New ID Card</button>
+        </div>
+        <div class="scan-viewer-scroll">
+          <canvas class="scan-viewer-preview" id="scan-viewer-preview"></canvas>
+          <div class="thumbs scan-viewer-thumbs" id="scan-pages"></div>
+          <p class="note" id="scan-viewer-note">Everything stays on your phone.</p>
+          <p class="error" id="scan-error"></p>
+          <div class="result" id="scan-result"><p id="scan-result-text"></p></div>
+          <div id="scan-rename-wrap" style="display:none">
+            <label for="scan-rename-input">Document name</label>
+            <input type="text" id="scan-rename-input">
+            <button class="btn alt small" id="scan-rename-save" type="button">Save name</button>
+          </div>
+          <div id="scan-page-adjust" style="display:none">
+            <div class="row">
+              <div>
+                <label for="scan-pagesize">PDF page size</label>
+                <select id="scan-pagesize">
+                  <option value="a4" selected>A4 (standard document)</option>
+                  <option value="a5">A5 (small document)</option>
+                  <option value="letter">Letter</option>
+                  <option value="fit">Fit to page image</option>
+                </select>
+              </div>
+              <div>
+                <label for="scan-margin">Page margin</label>
+                <select id="scan-margin">
+                  <option value="0">No margin</option>
+                  <option value="8" selected>Small (8 mm)</option>
+                  <option value="15">Large (15 mm)</option>
+                </select>
+              </div>
+              <div>
+                <label for="scan-fitmode">Fit / Fill page</label>
+                <select id="scan-fitmode">
+                  <option value="fit" selected>Fit whole page</option>
+                  <option value="fill">Fill page (may crop edges)</option>
+                </select>
+              </div>
+            </div>
+            <p class="note">Reorder, delete and rotate pages from More / Rotate.</p>
+          </div>
+          <div id="scan-note-wrap" style="display:none">
+            <label for="scan-doc-note">Document note (saved only on this phone)</label>
+            <input type="text" id="scan-doc-note" placeholder="e.g. School form, June">
+            <button class="btn alt small" id="scan-note-save" type="button">Save note</button>
+          </div>
+          <div id="scan-ocr-wrap" style="display:none">
+            <label for="scan-ocr-lang">Image to Text language</label>
+            <select id="scan-ocr-lang">
+              <option value="eng" selected>English</option>
+              <option value="hin">Hindi</option>
+              <option value="guj">Gujarati</option>
+              <option value="eng+hin+guj">English + Hindi + Gujarati (slow)</option>
+            </select>
+            <label for="scan-ocr-text">Extracted text</label>
+            <textarea id="scan-ocr-text" placeholder="Text from the scanned page will appear here"></textarea>
+          </div>
+          <div class="viewer-toolbar" id="scan-more-menu" style="display:none">
+            <button type="button" data-viewer="addpage">Add page</button>
+            <button type="button" data-viewer="deletepage">Delete page</button>
+            <button type="button" data-viewer="moveleft">Move page left</button>
+            <button type="button" data-viewer="moveright">Move page right</button>
+          </div>
+        </div>
+        <button class="btn scan-save-big" id="scan-save-open" type="button">Save / Share / Print</button>
+        <div class="viewer-toolbar scan-viewer-toolbar" id="scan-viewer-toolbar">
+          <button type="button" data-viewer="back">Back</button>
+          <button type="button" data-viewer="edit">Edit</button>
+          <button type="button" data-viewer="editall">Edit All</button>
+          <button type="button" data-viewer="openpdf">Open PDF</button>
+          <button type="button" data-viewer="share">Share</button>
+          <button type="button" data-viewer="save">Save</button>
+          <button type="button" data-viewer="retake">Retake</button>
+          <button type="button" data-viewer="print">Print</button>
+          <button type="button" data-viewer="ocr">Image to Text</button>
+          <button type="button" data-viewer="copytext">Copy Text</button>
+          <button type="button" data-viewer="rename">Rename</button>
+          <button type="button" data-viewer="rotate">Rotate</button>
+          <button type="button" data-viewer="note">Note</button>
+          <button type="button" data-viewer="favourite" id="scan-favourite">Favourite</button>
+          <button type="button" data-viewer="pdftoolkit">PDF Toolkit</button>
+          <button type="button" data-viewer="watermark">Watermark</button>
+          <button type="button" data-viewer="compress">Compress</button>
+          <button type="button" data-viewer="pageadjust">Page Adjust</button>
+          <button type="button" data-viewer="openwith">Open with</button>
+          <button type="button" data-viewer="more">More</button>
+        </div>
+        <div class="scan-save-sheet" id="scan-save-sheet" style="display:none" role="dialog" aria-label="Save options">
+          <div class="scan-save-card">
+            <h3>Where do you want to save?</h3>
+            <button class="btn scan-save-choice" id="scan-save-pdf" type="button">Save PDF to Downloads</button>
+            <button class="btn alt scan-save-choice" id="scan-save-jpg" type="button">Save JPG pages to Downloads</button>
+            <button class="btn alt scan-save-choice" id="scan-share" type="button">Share</button>
+            <button class="btn alt scan-save-choice" id="scan-print" type="button">Print</button>
+            <p class="note" id="scan-save-status"></p>
+            <button class="btn alt scan-save-choice" id="scan-save-close" type="button">Close</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+
+    <div class="ad-slot" data-ad-position="middle" aria-label="Advertisement"><div><small>Advertisement</small>Ad space (middle) — ads are off in this test build</div></div>
+    <section class="content tool-brief">
+      <p>Free document scanner: capture or upload pages, crop, rotate, enhance with Color, Grayscale or Black & White modes, and save a clean PDF or JPG. Works on your device, nothing is uploaded. Free, no sign-up. Works on your device — nothing is uploaded.</p>
+    </section>
+    <div class="ad-slot" data-ad-position="bottom" aria-label="Advertisement"><div><small>Advertisement</small>Ad space (bottom) — ads are off in this test build</div></div>
+
+    <div class="related-tools">
+    <h2 style="margin-top:34px">More free tools</h2>
+    <div class="grid">
+      <a class="card featured" href="photo-to-pdf.html"><span class="tag">Popular</span>
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/><path d="M3 17l4.5-4 3 2.5L14 12l2 2"/><path d="M17 3h3a1 1 0 0 1 1 1v13"/></svg></span>
+        <h3>Photo to PDF</h3><p>Turn photos into one PDF. Add many photos, arrange pages, convert in one tap.</p>
+      </a>
+      <a class="card" href="pdf-to-image.html">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><circle cx="10" cy="13" r="1.6"/><path d="M6 20l4-3.5 2.5 2L15 16l4 3"/></svg></span>
+        <h3>PDF to Image</h3><p>Convert every PDF page into a JPG or PNG image you can share anywhere.</p>
+      </a>
+      <a class="card" href="merge-pdf.html">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/></svg></span>
+        <h3>Merge PDF</h3><p>Combine two or more PDF files into one, in the order you choose.</p>
+      </a>
+      <a class="card" href="split-pdf.html">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8L20 19M8.2 16.2L20 5"/></svg></span>
+        <h3>Split PDF / Extract Pages</h3><p>Pick pages like 1-3, 5 from a PDF and save them as a new PDF.</p>
+      </a>
+    </div>
+    </div>
+
+
+  </div>
+</main>
+
+<div class="brand-bar" aria-label="GJ4 EDITING social links">
+  <div class="brand-bar-inner">
+    <div class="brand-bar-name">GJ4 EDITING
+      <small>Follow for editing videos &amp; new tools</small></div>
+    <div class="brand-bar-links">
+      <a class="insta" href="https://instagram.com/tarun_parmar_0412" target="_blank" rel="noopener">Instagram @tarun_parmar_0412</a>
+      <a class="yt" href="https://youtube.com/@gj4editing" target="_blank" rel="noopener">YouTube @gj4editing</a>
+    </div>
+  </div>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>TP Free Tools</h3>
+        <p>Scanner, PDF, image and calculator tools that run completely on your
+        phone or computer. Nothing you select or type is uploaded to a server.</p>
+        <p>By GJ4 EDITING &bull; Instagram
+          <a style="display:inline" href="https://instagram.com/tarun_parmar_0412" rel="noopener">@tarun_parmar_0412</a>
+          &bull; YouTube
+          <a style="display:inline" href="https://youtube.com/@gj4editing" rel="noopener">@gj4editing</a></p>
+        <p><a style="display:inline" href="about.html">About</a> &bull;
+        <a style="display:inline" href="contact.html">Contact</a> &bull;
+        <a style="display:inline" href="privacy.html">Privacy Policy</a> &bull;
+        <a style="display:inline" href="terms.html">Terms of Use</a></p>
+      </div>
+      <div>
+        <h3>PDF Tools</h3>
+        <a href="document-scanner.html">Document Scanner</a>
+        <a href="photo-to-pdf.html">Photo to PDF</a>
+        <a href="pdf-to-image.html">PDF to Image</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF / Extract Pages</a>
+        <a href="rotate-pdf.html">Rotate PDF</a>
+        <a href="text-to-pdf.html">Text to PDF</a>
+        <a href="watermark-pdf.html">Watermark PDF & Photo</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+      </div>
+      <div>
+        <h3>Image Tools</h3>
+        <a href="image-compressor.html">Image Compressor & Resizer</a>
+        <a href="image-converter.html">Image Converter (JPG PNG WEBP)</a>
+        <a href="image-crop.html">Image Crop</a>
+        <a href="rotate-flip-image.html">Rotate & Flip Image</a>
+        <a href="photo-filter.html">Photo Filter — B&W & Grayscale</a>
+        <a href="ai-background-remover.html">AI Background Remover</a>
+        <a href="passport-photo.html">Passport Photo Studio</a>
+        <a href="color-picker.html">Color Picker from Image</a>
+      </div>
+      <div>
+        <h3>Print Tools</h3>
+        <a href="passport-size-photo.html">Passport Size Photo</a>
+        <a href="aadhaar-card-print.html">Aadhaar Card Print</a>
+      </div>
+    </div>
+    <div class="base">
+      <span>&copy; <span id="year">2026</span> TP Free Tools by GJ4 EDITING. All tools are free to use.</span>
+      <span>Made in India</span>
+    </div>
+  </div>
+</footer>
+<nav class="bottomnav" aria-label="Quick tools">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Home</a>
+  <a href="index.html#pdf-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><circle cx="10" cy="13" r="1.6"/><path d="M6 20l4-3.5 2.5 2L15 16l4 3"/></svg>PDF</a>
+  <a href="document-scanner.html" class="scan-fab"><span class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/><path d="M8 8h8M8 16h5"/></svg></span>Scan</a>
+  <a href="index.html#image-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>Image</a>
+  <a href="index.html#calculators"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01"/></svg>Calc</a>
+</nav>
+<script src="assets/ads-config.js"></script>
+<script src="assets/remote-config.js"></script>
+<script src="assets/remote.js"></script>
+<script src="assets/qr.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/pdf-tools.js"></script>
+<script src="assets/extra-tools.js"></script>
+<script src="assets/web-desktop.js"></script>
+</body>
+</html>
