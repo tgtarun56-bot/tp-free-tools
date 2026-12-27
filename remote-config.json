@@ -1,0 +1,125 @@
+{
+  "_comment": "TP Free Tools remote config. Aa file website par muko to app update vagar badhu badlashe. _currentTools fakt yaad mate chhe.",
+  "schemaVersion": 1,
+  "configVersion": 2,
+  "announcement": {
+    "enabled": true,
+    "id": "msg-20261227-1",
+    "title": "TP Free Tools 🔥",
+    "body": "New update is coming soon. Scan documents and remove backgrounds for free!",
+    "linkUrl": "document-scanner.html",
+    "linkText": "Open Scanner",
+    "showOnce": true
+  },
+  "maintenance": {
+    "enabled": false,
+    "message": ""
+  },
+  "minVersionCode": 0,
+  "update": {
+    "url": "",
+    "message": "A new version is available. Please update TP Free Tools."
+  },
+  "promo": {
+    "enabled": false,
+    "title": "",
+    "body": "",
+    "imageUrl": "",
+    "linkUrl": "",
+    "buttonText": "Open"
+  },
+  "ads": {
+    "enabled": false,
+    "publisherId": "",
+    "slots": {
+      "topBanner": "",
+      "top": "",
+      "middle": "",
+      "bottom": ""
+    },
+    "sponsorTop": {
+      "enabled": false,
+      "imageUrl": "",
+      "linkUrl": "",
+      "alt": "Sponsor"
+    },
+    "sponsorBottom": {
+      "enabled": false,
+      "imageUrl": "",
+      "linkUrl": "",
+      "alt": "Sponsor"
+    }
+  },
+  "tools": {
+    "hidden": [],
+    "featureFlags": {},
+    "order": [],
+    "sections": []
+  },
+  "newTools": [
+    {
+      "id": "sample-new-tool",
+      "enabled": false,
+      "name": "Sample New Tool",
+      "icon": "✨",
+      "section": "daily-tools",
+      "url": "tool-template.html",
+      "tag": "NEW",
+      "description": "Example remote tool. Copy tool-template.html, change it, set enabled true — no app update needed."
+    }
+  ],
+  "notifications": [
+    {
+      "id": "msg-20261227-1",
+      "enabled": true,
+      "title": "TP Free Tools 🔥",
+      "body": "New update is coming soon. Scan documents and remove backgrounds for free!",
+      "linkUrl": "document-scanner.html"
+    }
+  ],
+  "dailyReminder": {
+    "title": "TP Free Tools",
+    "body": "Scan a document, make a passport photo, or print an ID card — free.",
+    "hour": 10,
+    "minute": 0
+  },
+  "links": {
+    "instagram": "https://instagram.com/tarun_parmar_0412",
+    "youtube": "https://youtube.com/@gj4editing",
+    "gj4": "https://youtube.com/@gj4editing"
+  },
+  "_currentTools": [
+    "document-scanner",
+    "photo-to-pdf",
+    "pdf-to-image",
+    "merge-pdf",
+    "split-pdf",
+    "rotate-pdf",
+    "text-to-pdf",
+    "watermark-pdf",
+    "compress-pdf",
+    "image-compressor",
+    "image-converter",
+    "image-crop",
+    "rotate-flip-image",
+    "photo-filter",
+    "ai-background-remover",
+    "passport-photo",
+    "color-picker",
+    "aadhaar-card-print",
+    "age-calculator",
+    "emi-calculator",
+    "percentage-calculator",
+    "unit-converter",
+    "bmi-calculator",
+    "discount-calculator",
+    "word-counter",
+    "case-converter",
+    "base64-converter",
+    "text-cleaner",
+    "qr-code-generator",
+    "qr-scanner",
+    "password-generator",
+    "stopwatch-timer"
+  ]
+}
