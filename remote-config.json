@@ -1,14 +1,14 @@
 {
   "_comment": "TP Free Tools remote config. Aa file website par muko to app update vagar badhu badlashe. _currentTools fakt yaad mate chhe.",
   "schemaVersion": 1,
-  "configVersion": 2,
+  "configVersion": 3,
   "announcement": {
+    "id": "msg-20261227-2",
     "enabled": true,
-    "id": "msg-20261227-1",
     "title": "TP Free Tools 🔥",
-    "body": "New update is coming soon. Scan documents and remove backgrounds for free!",
-    "linkUrl": "document-scanner.html",
-    "linkText": "Open Scanner",
+    "body": "Hello boss! New BG Remover is ready. Try it now for free!",
+    "linkUrl": "ai-background-remover.html",
+    "linkText": "Try BG Remover",
     "showOnce": true
   },
   "maintenance": {
@@ -70,11 +70,11 @@
   ],
   "notifications": [
     {
-      "id": "msg-20261227-1",
+      "id": "msg-20261227-2",
       "enabled": true,
       "title": "TP Free Tools 🔥",
-      "body": "New update is coming soon. Scan documents and remove backgrounds for free!",
-      "linkUrl": "document-scanner.html"
+      "body": "Hello boss! New BG Remover is ready. Try it now for free!",
+      "linkUrl": "ai-background-remover.html"
     }
   ],
   "dailyReminder": {
