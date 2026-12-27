@@ -1,14 +1,14 @@
 {
   "_comment": "TP Free Tools remote config. Aa file website par muko to app update vagar badhu badlashe. _currentTools fakt yaad mate chhe.",
   "schemaVersion": 1,
-  "configVersion": 3,
+  "configVersion": 4,
   "announcement": {
-    "id": "msg-20261227-2",
+    "id": "msg-20261227-3",
     "enabled": true,
     "title": "TP Free Tools 🔥",
-    "body": "Hello boss! New BG Remover is ready. Try it now for free!",
-    "linkUrl": "ai-background-remover.html",
-    "linkText": "Try BG Remover",
+    "body": "Hello boss! Notification test successful. New tools are coming soon!",
+    "linkUrl": "index.html",
+    "linkText": "Open",
     "showOnce": true
   },
   "maintenance": {
@@ -70,11 +70,11 @@
   ],
   "notifications": [
     {
-      "id": "msg-20261227-2",
+      "id": "msg-20261227-3",
       "enabled": true,
       "title": "TP Free Tools 🔥",
-      "body": "Hello boss! New BG Remover is ready. Try it now for free!",
-      "linkUrl": "ai-background-remover.html"
+      "body": "Hello boss! Notification test successful. New tools are coming soon!",
+      "linkUrl": "index.html"
     }
   ],
   "dailyReminder": {
